@@ -1,0 +1,147 @@
+/* Generated from the Figma variables "TC Primitives", "TC Color", "TC Size" and "TC Type". */
+:root {
+  /* Primitives */
+  --tc-neutral-0: #ffffff;
+  --tc-neutral-200: #cccccc;
+  --tc-neutral-400: #9c9c9c;
+  --tc-neutral-600: #646464;
+  --tc-neutral-700: #494949;
+  --tc-neutral-800: #333333;
+  --tc-neutral-850: #222222;
+  --tc-neutral-900: #1c1c1c;
+  --tc-neutral-1000: #000000;
+  --tc-white-alpha-10: rgba(255, 255, 255, 0.1);
+  --tc-white-alpha-20: rgba(255, 255, 255, 0.2);
+  --tc-white-alpha-40: rgba(255, 255, 255, 0.4);
+  --tc-white-alpha-60: rgba(255, 255, 255, 0.6);
+  --tc-black-alpha-80: rgba(0, 0, 0, 0.8);
+  --tc-blue-300: #d0e0f8;
+  --tc-blue-400: #288bff;
+  --tc-blue-600: #1b70d4;
+  --tc-blue-700: #1558a8;
+  --tc-blue-800: #1b4a81;
+  --tc-blue-900: #1c2d41;
+  --tc-navy-800: #01498e;
+  --tc-navy-900: #06143b;
+  --tc-orange-400: #ffb900;
+  --tc-orange-500: #fb9904;
+  --tc-green-400: #5fc07f;
+  --tc-green-500: #33a84d;
+  --tc-green-600: #4ea608;
+  --tc-green-800: #00643c;
+  --tc-red-500: #f14c48;
+  --tc-red-800: #a72a26;
+  --tc-coral-500: #ee6f57;
+  --tc-pink-500: #e14a68;
+  --tc-purple-600: #6a28d4;
+  --tc-teal-400: #61aeb8;
+  --tc-azure-500: #3375e0;
+  --tc-peach-300: #f1ab8b;
+  --tc-peach-400: #e7a573;
+  /* Color */
+  --tc-bg-canvas: var(--tc-neutral-1000);
+  --tc-bg-surface: var(--tc-neutral-900);
+  --tc-bg-surface-raised: var(--tc-neutral-850);
+  --tc-bg-surface-overlay: var(--tc-neutral-800);
+  --tc-bg-icon-tile: var(--tc-white-alpha-10);
+  --tc-bg-inverse: var(--tc-neutral-0);
+  --tc-bg-info: var(--tc-blue-900);
+  --tc-bg-scrim: var(--tc-black-alpha-80);
+  --tc-bg-card-standard-start: var(--tc-navy-900);
+  --tc-bg-card-standard-end: var(--tc-navy-800);
+  --tc-bg-reward-start: var(--tc-peach-300);
+  --tc-bg-reward-end: var(--tc-peach-400);
+  --tc-text-primary: var(--tc-neutral-0);
+  --tc-text-secondary: var(--tc-neutral-200);
+  --tc-text-tertiary: var(--tc-neutral-400);
+  --tc-text-disabled: var(--tc-white-alpha-40);
+  --tc-text-on-action: var(--tc-neutral-0);
+  --tc-text-inverse: var(--tc-neutral-900);
+  --tc-text-inverse-secondary: var(--tc-neutral-600);
+  --tc-text-link: var(--tc-blue-400);
+  --tc-text-link-inverse: var(--tc-blue-600);
+  --tc-text-debit: var(--tc-red-500);
+  --tc-text-credit: var(--tc-green-500);
+  --tc-text-warning: var(--tc-orange-500);
+  --tc-text-overdue: var(--tc-coral-500);
+  --tc-icon-default: var(--tc-neutral-0);
+  --tc-icon-muted: var(--tc-neutral-400);
+  --tc-icon-accent: var(--tc-orange-500);
+  --tc-icon-inverse: var(--tc-neutral-900);
+  --tc-icon-link: var(--tc-blue-400);
+  --tc-icon-overdue: var(--tc-coral-500);
+  --tc-icon-positive: var(--tc-green-400);
+  --tc-border-subtle: var(--tc-white-alpha-20);
+  --tc-border-strong: var(--tc-white-alpha-40);
+  --tc-border-focus: var(--tc-blue-400);
+  --tc-border-error: var(--tc-coral-500);
+  --tc-border-action-inverse: var(--tc-blue-600);
+  --tc-border-info: var(--tc-blue-800);
+  --tc-action-primary: var(--tc-blue-600);
+  --tc-action-primary-pressed: var(--tc-blue-700);
+  --tc-action-disabled: var(--tc-neutral-800);
+  --tc-action-track-off: var(--tc-neutral-600);
+  --tc-accent-brand: var(--tc-orange-500);
+  --tc-accent-progress: var(--tc-orange-400);
+  --tc-status-active: var(--tc-green-600);
+  --tc-status-positive: var(--tc-green-500);
+  --tc-status-value: var(--tc-green-800);
+  --tc-status-blocked: var(--tc-red-800);
+  --tc-status-recommended: var(--tc-blue-600);
+  --tc-status-overdue: var(--tc-coral-500);
+  --tc-tile-orange: var(--tc-orange-500);
+  --tc-tile-green: var(--tc-green-400);
+  --tc-tile-pink: var(--tc-pink-500);
+  --tc-tile-purple: var(--tc-purple-600);
+  --tc-tile-teal: var(--tc-teal-400);
+  --tc-tile-blue: var(--tc-azure-500);
+  --tc-tile-red: var(--tc-red-800);
+  /* Size */
+  --tc-space-0: 0px;
+  --tc-space-4: 4px;
+  --tc-space-8: 8px;
+  --tc-space-12: 12px;
+  --tc-space-16: 16px;
+  --tc-space-20: 20px;
+  --tc-space-24: 24px;
+  --tc-space-32: 32px;
+  --tc-space-48: 48px;
+  --tc-radius-button: 4px;
+  --tc-radius-card: 12px;
+  --tc-radius-tile: 14px;
+  --tc-radius-sheet: 20px;
+  --tc-radius-full: 100px;
+  --tc-size-control-lg: 48px;
+  --tc-size-control-md: 36px;
+  --tc-size-control-sm: 24px;
+  --tc-size-icon-sm: 16px;
+  --tc-size-icon-md: 24px;
+  --tc-size-tile-sm: 36px;
+  --tc-size-tile-lg: 48px;
+  --tc-size-merchant: 32px;
+  --tc-size-screen: 360px;
+  /* Type */
+  --tc-font-family: 'Montserrat', 'Metropolis', system-ui, sans-serif;
+  --tc-font-regular: 400;
+  --tc-font-medium: 500;
+  --tc-font-semibold: 600;
+  --tc-font-bold: 700;
+}
+
+/* Text styles */
+.t-amount-xl { font: var(--tc-font-regular) 48px/56px var(--tc-font-family); }
+.t-amount-l { font: var(--tc-font-regular) 32px/40px var(--tc-font-family); }
+.t-amount-m { font: var(--tc-font-medium) 24px/28px var(--tc-font-family); }
+.t-title-l { font: var(--tc-font-medium) 24px/28px var(--tc-font-family); }
+.t-title-m { font: var(--tc-font-semibold) 20px/24px var(--tc-font-family); }
+.t-title-s { font: var(--tc-font-semibold) 16px/20px var(--tc-font-family); }
+.t-body-l { font: var(--tc-font-regular) 16px/24px var(--tc-font-family); }
+.t-body-l-medium { font: var(--tc-font-medium) 16px/20px var(--tc-font-family); }
+.t-body-m { font: var(--tc-font-regular) 14px/20px var(--tc-font-family); }
+.t-body-s { font: var(--tc-font-regular) 12px/18px var(--tc-font-family); }
+.t-button-l { font: var(--tc-font-bold) 16px/20px var(--tc-font-family); text-transform: uppercase; }
+.t-label-m { font: var(--tc-font-bold) 14px/16px var(--tc-font-family); }
+.t-label-s { font: var(--tc-font-medium) 12px/16px var(--tc-font-family); }
+.t-caption { font: var(--tc-font-medium) 10px/12px var(--tc-font-family); }
+.t-button-m { font: var(--tc-font-bold) 14px/16px var(--tc-font-family); text-transform: uppercase; }
+.t-button-s { font: var(--tc-font-medium) 12px/16px var(--tc-font-family); text-transform: uppercase; }
