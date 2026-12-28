@@ -89,6 +89,10 @@ const ACTIONS = {
   back: () => goBack(current() === 'limit' ? 'fade' : 'pull'),
   'profile-back': () => root('home', 'pull'),
   restart: () => start('app'),
+  'next-promo': () => {
+    const car = screenEl().querySelector('.spot');
+    car.scrollTo({ left: car.scrollLeft > 10 ? 0 : car.scrollWidth, behavior: 'smooth' });
+  },
   top: () => screenEl().querySelector('.scroll').scrollTo({ top: 0, behavior: 'smooth' }),
   'dismiss-welcome': () => { state.welcome = false; refresh(); },
   'open-card': () => { if (current() !== 'card') openCard(); },
@@ -153,6 +157,13 @@ document.addEventListener('click', (e) => {
 document.addEventListener('scroll', (e) => {
   const sc = e.target.closest?.('[data-screen="rewards"]');
   if (sc && e.target.classList.contains('scroll')) sc.classList.toggle('compact', e.target.scrollTop > 80);
+}, true);
+
+// Home: the page indicator follows the Spotlight banners.
+document.addEventListener('scroll', (e) => {
+  if (!e.target.classList?.contains('spot')) return;
+  const { scrollLeft, scrollWidth, clientWidth } = e.target;
+  e.target.nextElementSibling.style.setProperty('--p', scrollLeft / (scrollWidth - clientWidth));
 }, true);
 
 document.addEventListener('input', (e) => {
