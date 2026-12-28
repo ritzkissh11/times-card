@@ -149,6 +149,12 @@ document.addEventListener('click', (e) => {
   toast('This part has not been designed yet.');
 });
 
+// Rewards: the points panel shrinks once the vouchers are scrolled up.
+document.addEventListener('scroll', (e) => {
+  const sc = e.target.closest?.('[data-screen="rewards"]');
+  if (sc && e.target.classList.contains('scroll')) sc.classList.toggle('compact', e.target.scrollTop > 80);
+}, true);
+
 document.addEventListener('input', (e) => {
   if (e.target.dataset.input !== 'limit') return;
   state.limit = +e.target.value;

@@ -38,8 +38,8 @@ const billSheet = (text, tone, caption, decimals) => `
     <div class="row mid"><div><span class="due">₹2,00,000${decimals ? dec : ''}</span><span class="cap">${caption}</span></div><button class="btn md" data-go="pay">Pay now</button></div>
     <div class="row mid"><span class="state ${tone}">${icon('bill', 's20')}${text}</span>${pill('View Bill', 'data-go="bill"')}</div>
   </section>`;
-const rewardBanner = () => `<div style="padding:8px 16px 16px"><button class="reward" data-act="open-rewards"><span class="ring">${icon('trophy', 's20')}</span>
-  <span class="grow"><span class="big" style="display:block">2,223 pts</span><span class="cap">Available for redemption</span></span><span class="pill">Redeem${icon('arrow-right', 's12')}</span></button></div>`;
+const rewardBanner = () => `<div style="padding:8px 16px 16px"><button class="reward" data-act="open-rewards">${img('coin', 28, 28)}
+  <span class="grow"><span class="pts">2,223<small>pts</small>${icon('info', 's8')}</span><span class="sub">Available for redemption</span></span><span class="pill">Redeem${icon('arrow-right', 's10')}</span></button></div>`;
 
 const MERCHANT = { Zomato: 'm-zomato', Amazon: 'm-amazon', 'eBay Refund': 'm-ebay', Flipkart: 'm-flipkart', Starbucks: 'm-starbucks', 'Dinesh Grocery': 'm-dinesh-grocery', Bigbasket: 'm-bigbasket' };
 const txn = ([name, amount, time]) => `<div class="txn">${img(MERCHANT[name], 32, 32)}<span class="grow">${name}${time ? `<small>${time}</small>` : ''}</span>
@@ -152,7 +152,7 @@ const SCREENS = {
 
   profile: () => `${status()}${back('', '', 'profile-back')}<div class="scroll"><div class="stack g16" style="padding:0 16px 16px"><div class="row mid"><div class="stack g4"><h2 class="t-title-l">${USER.name}</h2><span class="t-body-s" style="color:var(--tc-text-tertiary)">${USER.phone}  •  Platinum Card</span><span class="t-body-s" style="color:var(--tc-text-tertiary)">${USER.email}</span></div><span class="avatar lg">${USER.initials}</span></div>
     <div class="row mid" style="justify-content:flex-start">${icon('location', 's16')}Delhi NCR<button class="btn sm outline" data-soon style="margin-left:4px">Change City</button></div>
-    <div class="group">${lrow('My Offers', '', tile('offers-colour', 'lg purple'), 'data-soon')}${lrow('My Rewards', '', tile('star-colour', 'lg orange'), 'data-act="open-rewards"', `<span class="v">20,225<span class="cap">Points</span></span>${icon('chevron-right', 's20')}`)}${lrow('Settings', '', tile('settings-colour', 'lg teal'), 'data-go="settings"')}${lrow('Help &amp; Support', '', tile('support-colour', 'lg blue'), 'data-soon')}${lrow('Logout', '', tile('logout-colour', 'lg red'), 'data-act="restart"', '')}</div>
+    <div class="group">${lrow('My Offers', '', tile('offers-colour', 'purple'), 'data-soon')}${lrow('My Rewards', '', tile('star-colour', 'orange'), 'data-act="open-rewards"', `<span class="v">20,225<span class="cap">Points</span></span>${icon('chevron-right', 's20')}`)}${lrow('Settings', '', tile('settings-colour', 'teal'), 'data-go="settings"')}${lrow('Help &amp; Support', '', tile('support-colour', 'blue'), 'data-soon')}${lrow('Logout', '', tile('logout-colour', 'red'), 'data-act="restart"', '')}</div>
     <div class="stack g8 t-body-s" style="padding-left:16px"><span>Terms &amp; conditions  •  Privacy policy</span><span>Version 01.1</span></div></div></div>`,
 
   settings: (s) => {
@@ -167,8 +167,8 @@ const SCREENS = {
     const V = [['FASHION', [['lifestyle', '₹100 - ₹5,000'], ['max', '₹100 - ₹800'], ['central', '₹1,000 - ₹15,000']]], ['ESSENTIALS', [['spar', '₹800 - ₹5,000', 1], ['big-bazaar', '₹800 - ₹5,000', 1], ['bigbasket', '₹1,500 - ₹5,000']]], ['FOOD', [['mcdonalds', '₹800 - ₹5,000', 1], ['starbucks', '₹800 - ₹5,000', 1], ['zomato', '₹1,500 - ₹5,000']]], ['TRAVEL', [['spar', '₹800 - ₹5,000', 1], ['uber', '₹200 - ₹2,000'], ['ola', '₹800 - ₹2,000']]]];
     return `${status()}<div class="scroll"><header class="appbar"><h2>Rewards</h2></header><div class="stack g12" style="padding:0 16px 24px"><span class="cap">RECENT REDEMPTIONS</span><div class="redeemed">${[['₹100', 'crocs', 53, '200'], ['₹250', 'max', 45, '500'], ['₹2,000', 'sbi-bank', 60, '+1,777'], ['₹1,000', 'dineout-passport', 43, '2,000']].map(([a, l, w, p]) => `<div><span class="c">${a}${img('r-' + l, w, 16)}</span><span class="p ${p[0] === '+' ? 'hot' : ''}">${icon('trophy', 's14')}${p}</span></div>`).join('')}</div></div>
       <div class="vouch"><div class="handle"></div>${tabs(['Buy Voucher', 'Bank Transfer'], 0, ['', 'data-soon'])}${V.map(([t, items]) => `<span class="label">${t}</span><div class="vgrid">${items.map(([n, r, low]) => `<button class="ticket" data-act="redeem">${img('v-' + n, 68, 30, n.replace('-', ' '))}<span>${r}</span>${low ? '<em>1 left!</em>' : ''}</button>`).join('')}</div>`).join('')}</div></div>
-      <div class="points"><div class="bal"><div><span class="big">2,225</span><span class="cap">Points Available</span></div><div><span class="mid-amt">₹0.5</span><span class="t-caption" style="display:block">1 Reward points</span></div></div><p class="cap" style="margin-top:8px">300 pts expiring on 31 Jan, 2021</p><button class="pass" data-soon>View Passbook${icon('arrow-right', 's14')}</button></div>
-      <img class="coin" id="coin" src="assets/img/coin.png" alt="" style="bottom:155px">${nav('Rewards')}`;
+      <div class="points" id="points"><div class="body"><div class="bal"><div><span class="big">2,225</span><span class="cap">Points Available</span></div><div><span class="mid-amt">₹0.5</span><span class="t-caption" style="display:block;margin-top:2px">1 Reward points</span></div></div><p class="cap more">300 pts expiring on 31 Jan, 2021</p></div><button class="pass more" data-soon>View Passbook${icon('arrow-right', 's14')}</button></div>
+      <img class="coin" id="coin" src="assets/img/coin.png" alt="">${nav('Rewards')}`;
   },
 };
 
