@@ -10,7 +10,7 @@ Interactive prototype for managing a credit card: pay a bill, control where the 
 
 Download or clone the repository and open `index.html` in a browser. There is nothing to install or build.
 
-To start in a particular state, use the list beside the phone or add a hash: `index.html#standard`, `#today` or `#overdue`.
+To start in a particular state, use the list beside the phone or add a hash: `index.html#standard`, `#points`, `#today` or `#overdue`.
 
 ## What works
 

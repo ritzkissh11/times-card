@@ -1,6 +1,6 @@
 // State, navigation and interactions.
 const START = () => ({
-  scenario: 'app', // app | standard | today | overdue
+  scenario: 'app', // app | standard | points | today | overdue
   welcome: true, cardVerified: false, rewardsVerified: false,
   paid: false, blocked: false, tab: 1, open: null,
   amount: 200000, label: 'Paying Total Due', mode: 'Netbanking - HDFC', entry: 0,
@@ -172,4 +172,4 @@ document.addEventListener('keydown', (e) => {
 });
 
 const wanted = location.hash.slice(1);
-start(['standard', 'today', 'overdue'].includes(wanted) ? wanted : 'app');
+start(['standard', 'points', 'today', 'overdue'].includes(wanted) ? wanted : 'app');

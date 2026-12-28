@@ -36,8 +36,11 @@
   --tc-purple-600: #6a28d4;
   --tc-teal-400: #61aeb8;
   --tc-azure-500: #3375e0;
-  --tc-peach-300: #f1ab8b;
-  --tc-peach-400: #e7a573;
+  --tc-peach-300: #f2a785;
+  --tc-peach-400: #e8a570;
+  --tc-peach-700: #b97631;
+  --tc-rose-200: #e99773;
+  --tc-rose-300: #e99088;
   /* Color */
   --tc-bg-canvas: var(--tc-neutral-1000);
   --tc-bg-surface: var(--tc-neutral-900);
@@ -51,6 +54,8 @@
   --tc-bg-card-standard-end: var(--tc-navy-800);
   --tc-bg-reward-start: var(--tc-peach-300);
   --tc-bg-reward-end: var(--tc-peach-400);
+  --tc-bg-reward-pending-start: var(--tc-rose-300);
+  --tc-bg-reward-pending-end: var(--tc-rose-200);
   --tc-text-primary: var(--tc-neutral-0);
   --tc-text-secondary: var(--tc-neutral-200);
   --tc-text-tertiary: var(--tc-neutral-400);
@@ -77,6 +82,7 @@
   --tc-border-error: var(--tc-coral-500);
   --tc-border-action-inverse: var(--tc-blue-600);
   --tc-border-info: var(--tc-blue-800);
+  --tc-border-reward: var(--tc-peach-700);
   --tc-action-primary: var(--tc-blue-600);
   --tc-action-primary-pressed: var(--tc-blue-700);
   --tc-action-disabled: var(--tc-neutral-800);
@@ -145,3 +151,6 @@
 .t-caption { font: var(--tc-font-medium) 10px/12px var(--tc-font-family); }
 .t-button-m { font: var(--tc-font-bold) 14px/16px var(--tc-font-family); text-transform: uppercase; }
 .t-button-s { font: var(--tc-font-medium) 12px/16px var(--tc-font-family); text-transform: uppercase; }
+.t-reward-points { font: var(--tc-font-medium) 21px/25px var(--tc-font-family); }
+.t-reward-unit { font: var(--tc-font-medium) 11px/14px var(--tc-font-family); }
+.t-reward-caption { font: var(--tc-font-regular) 10.5px/14px var(--tc-font-family); }

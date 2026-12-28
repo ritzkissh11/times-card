@@ -38,8 +38,10 @@ const billSheet = (text, tone, caption, decimals) => `
     <div class="row mid"><div><span class="due">₹2,00,000${decimals ? dec : ''}</span><span class="cap">${caption}</span></div><button class="btn md" data-go="pay">Pay now</button></div>
     <div class="row mid"><span class="state ${tone}">${icon('bill', 's20')}${text}</span>${pill('View Bill', 'data-go="bill"')}</div>
   </section>`;
-const rewardBanner = () => `<div style="padding:8px 16px 16px"><button class="reward" data-act="open-rewards">${img('coin', 28, 28)}
-  <span class="grow"><span class="pts">2,223<small>pts</small>${icon('info', 's8')}</span><span class="sub">Available for redemption</span></span><span class="pill">Redeem${icon('arrow-right', 's10')}</span></button></div>`;
+const rewardBanner = ({ pending = 0, points = '2,223' } = {}) => `<div style="padding:8px 16px 16px"><button class="reward" data-act="open-rewards">
+  ${pending ? `<span class="wait">${img('coin', 28, 28)}<span class="grow"><b>${pending} pts</b> on the way<span class="sub t-reward-caption">This will be added to the available reward balance once bill is generated</span></span></span>` : ''}
+  <span class="have">${img('coin', 28, 28)}<span class="grow"><span class="pts t-reward-points">${points}<small class="t-reward-unit">pts</small>${pending ? '' : icon('info', 's8')}</span><span class="sub t-reward-caption">Available for redemption</span></span>
+  <span class="pill">Redeem${icon('arrow-right', 's10')}</span></span></button></div>`;
 
 const MERCHANT = { Zomato: 'm-zomato', Amazon: 'm-amazon', 'eBay Refund': 'm-ebay', Flipkart: 'm-flipkart', Starbucks: 'm-starbucks', 'Dinesh Grocery': 'm-dinesh-grocery', Bigbasket: 'm-bigbasket' };
 const txn = ([name, amount, time]) => `<div class="txn">${img(MERCHANT[name], 32, 32)}<span class="grow">${name}${time ? `<small>${time}</small>` : ''}</span>
@@ -101,7 +103,7 @@ const SCREENS = {
       : overdue ? empty : `${day('12 Oct')}${unbilled.map(txn).join('')}${day('6 Oct')}${txn(['Bigbasket', -5000])}`;
     const list = std ? `${day('12 Oct')}${[['Starbucks', -5000, '11:20 PM'], ['Flipkart', -3000, '10:39 PM'], ['eBay Refund', 5000, '11:20 AM'], ['Dinesh Grocery', -3000, '10:39 AM']].map(txn).join('')}`
       : `${listHead('Recent Transactions', !overdue)}${tabs(['Unbilled', 'Billed'], s.tab, ['data-act="tab" data-tab="0"', 'data-act="tab" data-tab="1"'])}${rows}`;
-    return `${head}<div class="scroll">${summary(s, std ? { tier: 'standard', limit: 300000 } : {})}${bill}${overdue || today ? '' : rewardBanner()}<section class="list">${list}</section></div>${nav('My Card')}`;
+    return `${head}<div class="scroll">${summary(s, std ? { tier: 'standard', limit: 300000 } : {})}${bill}${overdue || today ? '' : rewardBanner(s.scenario === 'points' ? { pending: 200, points: '1,223' } : {})}<section class="list">${list}</section></div>${nav('My Card')}`;
   },
 
   bill: () => `${status()}${back('Current Bill', `<button class="link" data-soon>${img('recent-bills', 15, 16)}Recent Bills</button>`)}
